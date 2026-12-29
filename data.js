@@ -33,18 +33,6 @@ function login(){
 
 }
 
-
-// ============================
-// DARK MODE
-// ============================
-
-function toggleDarkMode(){
-
-  document.body.classList.toggle("dark-mode");
-
-}
-
-
 // ============================
 // ADMIN PANEL
 // ============================
@@ -89,36 +77,30 @@ let allData = [];
 
 
 // ============================
-// UPDATE SHEET ID
+// LOGOUT SYSTEM
 // ============================
 
-function updateSheetID(){
+function logout() {
 
-  const newID =
-  document
-  .getElementById("sheetIDInput")
-  .value
-  .trim();
+    const confirmLogout = confirm(
+        "Are you sure you want to logout?"
+    );
 
-  if(!newID){
+    if (confirmLogout) {
 
-    alert("Please enter Sheet ID");
+        sessionStorage.removeItem("isLoggedIn");
 
-    return;
+        document.getElementById("loginScreen")
+            .style.display = "flex";
 
-  }
+        document.getElementById("adminPanel")
+            .style.display = "none";
 
-  localStorage.setItem(
-    "google_sheet_id",
-    newID
-  );
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
 
-  alert("Sheet ID Updated");
-
-  location.reload();
-
+    }
 }
-
 
 // ============================
 // LOAD DATA
@@ -150,13 +132,15 @@ async function loadData(){
         const rows =
         csvText.split("\n");
 
-        const headers =
-        rows[0].split(",");
+        const headers = rows[0].split(",").map(h =>
+    h.trim().replace(/^"|"$/g, "")
+);
 
         for(let i=1; i<rows.length; i++){
 
-          const values =
-          rows[i].split(",");
+          const values = rows[i].split(",").map(v =>
+    v.trim().replace(/^"|"$/g, "")
+);
 
           let rowData = {};
 
@@ -225,7 +209,7 @@ function searchData(){
 
     results.innerHTML =
     `<div class="no-result">
-      Please enter something...
+      You can search for patient details here.
     </div>`;
 
     return;
@@ -250,45 +234,62 @@ function searchData(){
 
     results.innerHTML =
     `<div class="no-result">
-      No matching data found..!
+      No matching patient details were found!
     </div>`;
 
     return;
 
   }
 
+  filtered.forEach((item, index) => {
 
-  filtered.forEach(item => {
-
-    const card =
-    document.createElement("div");
+    const card = document.createElement("div");
 
     card.className = "card";
 
-    let html =
-    `<div class="sheet">
-      Sheet: ${item._sheet}
-    </div>`;
+    let html = `
+        <div class="card-header">
 
-    for(const key in item){
+            <div class="card-title">
+                Patient Record #${index + 1}
+            </div>
 
-      if(key !== "_sheet"){
+            <div class="sheet">
+                ${item._sheet}
+            </div>
 
-        html +=
-        `<p>
-          <strong>${key}:</strong>
-          ${item[key]}
-        </p>`;
+        </div>
 
-      }
+        <table class="record-table">
+            <tbody>
+    `;
+
+    for (const key in item) {
+
+        if (key !== "_sheet") {
+
+            html += `
+                <tr>
+                    <td>${key}</td>
+                    <td>${String(item[key] ?? "").replace(/^["']|["']$/g, "").trim()}</td>
+                </tr>
+            `;
+
+        }
 
     }
+
+    html += `
+            </tbody>
+        </table>
+    `;
 
     card.innerHTML = html;
 
     results.appendChild(card);
 
   });
+
 
 }
 
