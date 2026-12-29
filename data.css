@@ -1,240 +1,525 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family: 'Montserrat', sans-serif;
+/* =================================
+   GLOBAL DARK THEME
+================================= */
+
+:root {
+    --bg: #080e1a;
+    --container: #111b2b;
+    --panel: #172438;
+    --card: #1d2c42;
+    --input: #101b2d;
+    --border: #2c3d55;
+    --text: #e5edf8;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --blue-dark: #0369a1;
+    --green: #22c55e;
+    --red: #ef4444;
 }
 
-body{
-  background:#f5f7fb;
-  padding:40px 20px;
-  transition:0.3s;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
 }
 
-body.dark-mode{
-  background:#111827;
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 20px;
 }
 
-.container{
-  max-width:1000px;
-  margin:auto;
-  background:white;
-  padding:30px;
-  border-radius:20px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.1);
-  transition:0.3s;
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: var(--container);
+    color: var(--text);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
 }
 
-body.dark-mode .container{
-  background:#1f2937;
-  color:white;
+h1 {
+    text-align: center;
+    color: #f1f5f9;
+    margin-bottom: 25px;
 }
 
-h1{
-  text-align:center;
-  margin-bottom:25px;
+/* =================================
+   TOP BAR
+================================= */
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
-.top-bar{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:20px;
-  flex-wrap:wrap;
+.top-bar button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
 }
 
-.top-bar button{
-  padding:12px 18px;
-  border:none;
-  border-radius:10px;
-  cursor:pointer;
-  color:white;
-  font-weight:bold;
+.admin-btn {
+    background: linear-gradient(135deg, #0284c7, #1e3a8a);
 }
 
-.dark-btn{
-  background:#111827;
+/* =================================
+   STATUS
+================================= */
+
+.status {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #4ade80;
 }
 
-.admin-btn{
-  background:#4f46e5;
+/* =================================
+   SEARCH BOX
+================================= */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
-.status{
-  text-align:center;
-  margin-bottom:20px;
-  font-weight:bold;
-  color:green;
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
 }
 
-.search-box{
-  display:flex;
-  gap:10px;
-  margin-bottom:25px;
+.search-box input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
 }
 
-.search-box input{
-  flex:1;
-  padding:14px;
-  border:1px solid #ccc;
-  border-radius:10px;
-  font-size:16px;
+.search-box input::placeholder {
+    color: var(--muted);
 }
 
-body.dark-mode input{
-  background:#111827;
-  color:white;
-  border:1px solid #555;
+.search-box button {
+    padding: 14px 24px;
+    border: none;
+    background: linear-gradient(135deg, #0284c7, #1e3a8a);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
 }
 
-.search-box button{
-  padding:14px 24px;
-  border:none;
-  background:#4f46e5;
-  color:white;
-  border-radius:10px;
-  cursor:pointer;
+/* =================================
+   RESULT CARDS
+================================= */
+
+
+#results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
 }
 
-.card{
-  background:#f9fafc;
-  border-left:5px solid #0d9700;
-  padding:18px;
-  border-radius:12px;
-  margin-bottom:15px;
+/* MAIN CARD */
+
+.card {
+    background: #111827;
+    border: 1px solid #263247;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 0;
+    transition: 0.3s ease;
 }
 
-body.dark-mode .card{
-  background:#374151;
+.card:hover {
+    border-color: #6366f1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transform: translateY(-2px);
 }
 
-.card p{
-  margin-bottom:8px;
-  word-break:break-word;
+/* CARD HEADER */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 20px;
+    background: #192438;
+    border-bottom: 1px solid #29364b;
 }
 
-.sheet{
-  color:#4f46e5;
-  font-weight:bold;
-  margin-bottom:10px;
+.card-title {
+    color: #f1f5f9;
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.dark-mode .sheet{
-  color:#0ea300;
-  font-weight:bold;
-  margin-bottom:10px;
+/* SHEET BADGE */
+
+.sheet {
+    display: inline-block;
+    padding: 6px 11px;
+    background: rgba(99,102,241,0.15);
+    color: #a5b4fc;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.dark-mode .status{
-  text-align:center;
-  margin-bottom:20px;
-  font-weight:bold;
-  color:rgb(248, 5, 126);
+/* RECORD TABLE */
+
+.record-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
 }
 
-.no-result{
-  text-align:center;
-  color:red;
-  margin-top:20px;
-  font-weight:bold;
+.record-table tr {
+    border-bottom: 1px solid #263247;
+    transition: 0.2s;
 }
 
-.admin-panel{
-  display:none;
-  margin-bottom:20px;
-  padding:20px;
-  border-radius:15px;
-  background:#eef2ff;
+.record-table tr:last-child {
+    border-bottom: none;
 }
 
-body.dark-mode .admin-panel{
-  background:#374151;
+.record-table tr:hover {
+    background: rgba(99,102,241,0.06);
 }
 
-.admin-panel input{
-  width:100%;
-  margin-bottom:12px;
-  padding:12px;
-  border-radius:10px;
-  border:1px solid #ccc;
+.record-table td {
+    padding: 13px 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    vertical-align: top;
 }
 
-.admin-panel button{
-  padding:12px 18px;
-  border:none;
-  border-radius:10px;
-  background:#16a34a;
-  color:white;
-  cursor:pointer;
+/* FIELD HEADINGS - LIGHT */
+.record-table td:first-child {
+    width: 35%;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 400;
 }
 
-.login-screen{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:#111827;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  z-index:9999;
+/* PATIENT DETAILS - BOLD & BIG */
+.record-table td:last-child {
+    color: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
 }
 
-.login-box{
-  background:white;
-  padding:30px;
-  border-radius:20px;
-  width:90%;
-  max-width:350px;
+/* RESPONSIVE CARD */
+
+@media (max-width: 700px) {
+    #results {
+        grid-template-columns: 1fr;
+    }
 }
 
-.login-box h2{
-  text-align:center;
-  margin-bottom:20px;
-}
+@media(max-width:600px) {
 
-.login-box input{
-  width:100%;
-  padding:12px;
-  margin-bottom:15px;
-  border-radius:10px;
-  border:1px solid #ccc;
-}
+    .card-header {
+        padding: 14px;
+    }
 
-.login-box button{
-  width:100%;
-  padding:12px;
-  background: linear-gradient(135deg, #8E00FC, #0081EB);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-  transition: all 0.5s ease-in-out;
-  color:white;
-  border:none;
-  border-radius:10px;
-  cursor:pointer;
-}
+    .record-table td {
+        padding: 12px 14px;
+        font-size: 11px;
+    }
 
-.login-box button:hovor{
-  background-position: right center;
-  transform: translateY(0px) scale(1);
-  box-shadow: 0 8px 25px rgba(77, 150, 255, 0.5);
-}
-
-@media(max-width:700px){
-
-  .search-box{
-    flex-direction:column;
-  }
-
-  .top-bar{
-    flex-direction:column;
-  }
+    .record-table td:first-child {
+        width: 40%;
+    }
 
 }
+
+
+/* =================================
+   ADMIN PANEL
+================================= */
+
+.admin-panel {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+/* =================================
+   OFFICE DETAILS
+================================= */
+
+.office-details {
+    padding: 20px;
+    border-radius: 12px;
+    background: #111e31;
+    border: 1px solid var(--border);
+}
+
+.office-details h3 {
+    color: #f1f5f9;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.office-details h4 {
+    color: #cbd5e1;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+}
+
+.key-title {
+    color: var(--blue) !important;
+    margin-bottom: 15px !important;
+}
+
+/* =================================
+   KEY PERSONS
+================================= */
+
+.person-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.person-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.person-item:hover {
+    transform: translateX(5px);
+    background: #263a55;
+    border-color: #38bdf8;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.person-item > i {
+    font-size: 20px;
+    color: var(--blue);
+    width: 25px;
+    min-width: 25px;
+    text-align: center;
+}
+
+.person-item h5 {
+    color: #f1f5f9;
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.person-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =================================
+   LOGOUT BUTTON
+================================= */
+
+.logout-area {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #f43f5e, #b91c1c);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(239,68,68,0.3);
+}
+
+.logout-btn:active {
+    transform: scale(0.96);
+}
+
+/* =================================
+   LOGIN SCREEN
+================================= */
+
+.login-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #080e1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.login-box {
+    background: #172438;
+    color: var(--text);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #f1f5f9;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--input);
+    color: white;
+    outline: none;
+}
+
+.login-box input::placeholder {
+    color: var(--muted);
+}
+
+.login-box input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0284c7, #1e3a8a);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-box button:hover {
+    background: linear-gradient(135deg, #0369a1, #0ea5e9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(14,165,233,0.3);
+}
+
+/* =================================
+   FOOTER
+================================= */
 
 h6 {
     text-align: center;
-    color: rgb(153, 153, 153);
+    color: #64748b;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .top-bar {
+        flex-direction: column;
+    }
+
+    .admin-panel {
+        padding: 12px;
+    }
+
+    .office-details {
+        padding: 15px;
+    }
+
+    .office-details h3 {
+        font-size: 17px;
+    }
+
+    .office-details h4 {
+        font-size: 14px;
+    }
+
+    .person-item {
+        padding: 11px;
+        gap: 10px;
+    }
+
+    .person-item h5 {
+        font-size: 14px;
+    }
+
+    .person-item p {
+        font-size: 12px;
+    }
+
+    .logout-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
 }
