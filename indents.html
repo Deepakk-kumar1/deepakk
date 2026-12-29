@@ -36,7 +36,7 @@ placeholder="Password"
 <br>
 <br>
 <br>
-<h6>&copy; Copyright 2026, deepakk1.in</h6>
+<h6>&copy; Copyright 2026 SGE, deepakk1.netlify.app</h6>
 
 </div>
 
@@ -52,38 +52,72 @@ placeholder="Password"
 
 <div class="top-bar">
 
-<button
-class="dark-btn"
-onclick="toggleDarkMode()"
->
-🌙 Dark Mode
-</button>
-
-<button
-class="admin-btn"
-onclick="toggleAdminPanel()"
->
-<i class="fa-solid fa-user-lock"></i> Mr. Deepak (admin)
-</button>
+    <button class="admin-btn" onclick="toggleAdminPanel()">
+        <i class="fa-solid fa-user-lock"></i>
+        Administration
+    </button>
 
 </div>
 
 <!-- ADMIN PANEL -->
 
-<div
-class="admin-panel"
-id="adminPanel"
->
+<div class="admin-panel" id="adminPanel">
 
-<input
-type="text"
-id="sheetIDInput"
-placeholder="Enter Google Sheet ID"
->
+    <div class="office-details">
 
-<button onclick="updateSheetID()">
-Update Sheet ID
-</button>
+        <h3 style="text-align:center;">Department of Surgical Gastroenterology</h3>
+        <h4 style="text-align: center;">Digital Data Section (Administration)</h4>
+
+        <div class="section-divider"></div>
+
+        <h4 class="key-title">
+            <i class="fa-solid fa-users"></i> Key Persons
+        </h4>
+
+        <div class="person-list">
+
+            <div class="person-item">
+                <i class="fa-solid fa-user-doctor"></i>
+                <div>
+                    <h5>Prof. Abhijit Chandra <i class="fa-solid fa-check-circle"></i></h5>
+                    <p>Head of Department</p>
+                </div>
+            </div>
+
+            <div class="person-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <div>
+                    <h5>Mr. Rajesh</h5>
+                    <p>Medical Social Service Officer</p>
+                </div>
+            </div>
+
+            <div class="person-item">
+                <i class="fa-solid fa-user"></i>
+                <div>
+                    <h5>Mr. Rajnish</h5>
+                    <p>Office Clerk</p>
+                </div>
+            </div>
+
+            <div class="person-item">
+                <i class="fa-solid fa-computer"></i>
+                <div>
+                    <h5>Deepak Kumar</h5>
+                    <p>Computer Operator</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+<br><br>
+    <div class="logout-area">
+        <button class="logout-btn" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </div>
 
 </div>
 
@@ -93,7 +127,7 @@ Update Sheet ID
 class="status"
 id="status"
 >
-Loading Data...
+Please Wait! Data is Loading...
 </div>
 
 <!-- SEARCH -->
@@ -103,7 +137,7 @@ Loading Data...
 <input
 type="text"
 id="searchInput"
-placeholder="Search anything..."
+placeholder="Search by Name UHID and etc."
 >
 
 <button onclick="searchData()">
@@ -120,6 +154,6 @@ Search
 <h6>&copy; Copyright 2026 deepakk1.in, Design & Developed by Deepak Kumar</h6>
 </div>
 
-<script src="data.js"></script>
+<script src="data1.js"></script>
 </body>
 </html>
